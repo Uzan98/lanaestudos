@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Controle de Estudos — Cronograma de revisão espaçada ativa para Odontologia com acompanhamento de progresso.">
+    <title>Controle de Estudos | Revisão Espaçada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════
+           DESIGN SYSTEM — TOKENS
+        ═══════════════════════════════════════════════ */
+        :root {
+            --font: 'Outfit', sans-serif;
+
+            /* Rose Palette */
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-300: #fda4af;
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --rose-700: #be123c;
+            --rose-800: #9f1239;
+            --rose-900: #881337;
+
+            /* Accent Colors */
+            --violet-400: #a78bfa;
+            --violet-500: #8b5cf6;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --sky-400: #38bdf8;
+            --sky-500: #0ea5e9;
+
+            /* Light Theme */
+            --bg-primary: #fdf2f4;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fff5f6;
+            --bg-glass: rgba(255, 255, 255, 0.65);
+            --bg-glass-hover: rgba(255, 255, 255, 0.85);
+            --text-primary: #1a1a2e;
+            --text-secondary: #64607a;
+            --text-tertiary: #9a95ad;
+            --border-color: rgba(253, 164, 175, 0.3);
+            --border-hover: rgba(244, 63, 94, 0.4);
+            --shadow-sm: 0 2px 8px rgba(244, 63, 94, 0.06);
+            --shadow-md: 0 8px 24px rgba(244, 63, 94, 0.08);
+            --shadow-lg: 0 16px 48px rgba(244, 63, 94, 0.12);
+            --shadow-glow: 0 0 30px rgba(244, 63, 94, 0.15);
+            --gradient-primary: linear-gradient(135deg, var(--rose-500), var(--rose-400), var(--violet-400));
+            --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,241,242,0.6));
+            --gradient-hero: linear-gradient(135deg, var(--rose-500) 0%, var(--rose-400) 40%, var(--violet-400) 100%);
+            --backdrop-blur: blur(16px);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0a12;
+            --bg-secondary: #1a1425;
+            --bg-tertiary: #221a30;
+            --bg-glass: rgba(26, 20, 37, 0.75);
+            --bg-glass-hover: rgba(34, 26, 48, 0.9);
+            --text-primary: #f5f0ff;
+            --text-secondary: #b8b0cc;
+            --text-tertiary: #7a7290;
+            --border-color: rgba(244, 63, 94, 0.2);
+            --border-hover: rgba(244, 63, 94, 0.45);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(244, 63, 94, 0.2);
+            --gradient-card: linear-gradient(135deg, rgba(26,20,37,0.8), rgba(34,26,48,0.6));
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Animated background blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+            animation: blobFloat 20s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 500px; height: 500px;
+            background: var(--rose-400);
+            top: -100px; right: -100px;
+        }
+        body::after {
+            width: 400px; height: 400px;
+            background: var(--violet-400);
+            bottom: -50px; left: -50px;
+            animation-delay: -10s;
+        }
+
+        [data-theme="dark"] body::before,
+        [data-theme="dark"] body::after {
+            opacity: 0.12;
+        }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* ═══════════════════════════════════════════════
+           UTILITIES
+        ═══════════════════════════════════════════════ */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           TOP BAR
+        ═══════════════════════════════════════════════ */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: var(--backdrop-blur);
+            -webkit-backdrop-filter: var(--backdrop-blur);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .topbar-brand .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-hero);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--bg-glass-hover);
+            border-color: var(--border-hover);
+            color: var(--rose-500);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-icon:active {
+            transform: scale(0.95);
+        }
+
+        /* ═══════════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════════ */
+        .hero {
+            padding: 50px 20px 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--rose-100);
+            color: var(--rose-600);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        [data-theme="dark"] .hero-badge {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--rose-300);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            animation: fadeInUp 0.7s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════════════
+           STATS ROW
+        ═══════════════════════════════════════════════ */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-hover);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           PROGRESS RING
+        ═══════════════════════════════════════════════ */
+        .progress-section {
+            background: var(--gradient-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.9s ease;
+        }
+
+        .progress-section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-ring-container {
+            flex-shrink: 0;
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 8;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#ringGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 264;
+            stroke-dashoffset: 264;
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--rose-500);
+        }
+
+        .progress-details {
+            flex: 1;
+        }
+
+        .progress-details h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .progress-details p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient-hero);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-reset-progress {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-reset-progress:hover {
+            border-color: var(--rose-400);
+            color: var(--rose-500);
+            background: rgba(244, 63, 94, 0.06);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-reset-progress:active {
+            transform: scale(0.97);
+        }
+
+        /* ═══════════════════════════════════════════════
+           FILTER TABS
+        ═══════════════════════════════════════════════ */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-tab {
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--border-hover);
+            color: var(--rose-500);
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-hero);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION TITLES
+        ═══════════════════════════════════════════════ */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .emoji {
+            font-size: 1.2rem;
+        }
+
+        /* ═══════════════════════════════════════════════
+           EMENTA — REDESIGNED
+        ═══════════════════════════════════════════════ */
+        .ementa-section {
+            margin-bottom: 48px;
+        }
+
+        /* Search */
+        .ementa-search {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .ementa-search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        .ementa-search input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-glass);
+            backdrop-filter: var(--backdrop-blur);
+            font-family: var(--font);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .ementa-search input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .ementa-search input:focus {
+            border-color: var(--rose-400);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+        }
+
+        .ementa-search .search-clear {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .ementa-search .search-clear.visible {
+            display: flex;
+        }
+
+        .ementa-search .search-clear:hover {
+            background: var(--rose-400);
+            color: #fff;
+        }
+
+        .ementa-no-results {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .ementa-no-results.visible {
+            display: block;
+        }
+
+        /* Category Groups */
+        .category-group {
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .category-group.hidden {
+            display: none;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .category-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+        }
+
+        .category-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .category-blocks-count {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            color: #fff;
+        }
+
+        /* Category color themes */
+        .cat-cariologia .category-icon { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+        .cat-cariologia .category-header { border-color: rgba(6, 182, 212, 0.25); }
+        .cat-cariologia .category-blocks-count { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+
+        .cat-lnc .category-icon { background: linear-gradient(135deg, #f97316, #fb923c); }
+        .cat-lnc .category-header { border-color: rgba(249, 115, 22, 0.25); }
+        .cat-lnc .category-blocks-count { background: linear-gradient(135deg, #f97316, #fb923c); }
+
+        .cat-adesao .category-icon { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .cat-adesao .category-header { border-color: rgba(139, 92, 246, 0.25); }
+        .cat-adesao .category-blocks-count { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+
+        .cat-anteriores .category-icon { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .cat-anteriores .category-header { border-color: rgba(236, 72, 153, 0.25); }
+        .cat-anteriores .category-blocks-count { background: linear-gradient(135deg, #ec4899, #f472b6); }
+
+        .cat-posteriores .category-icon { background: linear-gradient(135deg, #10b981, #34d399); }
+        .cat-posteriores .category-header { border-color: rgba(16, 185, 129, 0.25); }
+        .cat-posteriores .category-blocks-count { background: linear-gradient(135deg, #10b981, #34d399); }
+
+        .cat-cor .category-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .cat-cor .category-header { border-color: rgba(245, 158, 11, 0.25); }
+        .cat-cor .category-blocks-count { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+
+        .cat-polpa .category-icon { background: linear-gradient(135deg, #ef4444, #f87171); }
+        .cat-polpa .category-header { border-color: rgba(239, 68, 68, 0.25); }
+        .cat-polpa .category-blocks-count { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+        /* Block Cards inside categories */
+        .category-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .bloco-card {
+            background: var(--gradient-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bloco-card.hidden {
+            display: none;
+        }
+
+        .bloco-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 4px 0 0 4px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .cat-cariologia .bloco-card::before { background: linear-gradient(180deg, #06b6d4, #22d3ee); }
+        .cat-lnc .bloco-card::before { background: linear-gradient(180deg, #f97316, #fb923c); }
+        .cat-adesao .bloco-card::before { background: linear-gradient(180deg, #8b5cf6, #a78bfa); }
+        .cat-anteriores .bloco-card::before { background: linear-gradient(180deg, #ec4899, #f472b6); }
+        .cat-posteriores .bloco-card::before { background: linear-gradient(180deg, #10b981, #34d399); }
+        .cat-cor .bloco-card::before { background: linear-gradient(180deg, #f59e0b, #fbbf24); }
+        .cat-polpa .bloco-card::before { background: linear-gradient(180deg, #ef4444, #f87171); }
+
+        .bloco-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-hover);
+        }
+
+        .bloco-card:hover::before {
+            opacity: 1;
+        }
+
+        .bloco-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .bloco-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bloco-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .cat-cariologia .bloco-number { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+        .cat-lnc .bloco-number { background: linear-gradient(135deg, #f97316, #fb923c); }
+        .cat-adesao .bloco-number { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .cat-anteriores .bloco-number { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .cat-posteriores .bloco-number { background: linear-gradient(135deg, #10b981, #34d399); }
+        .cat-cor .bloco-number { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .cat-polpa .bloco-number { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+        .bloco-card-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .bloco-part-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 50px;
+            background: var(--bg-tertiary);
+            color: var(--text-tertiary);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .bloco-chevron {
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .bloco-card.active .bloco-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Review pipeline indicator */
+        .bloco-reviews {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .review-pip {
+            height: 4px;
+            border-radius: 2px;
+            flex: 1;
+            background: var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-pip-label {
+            display: none;
+        }
+
+        .review-pip.done {
+            background: var(--emerald-400);
+        }
+
+        .review-pip.current {
+            background: var(--amber-400);
+            animation: pipPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pipPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .bloco-review-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3px;
+        }
+
+        .bloco-review-labels span {
+            font-size: 0.6rem;
+            color: var(--text-tertiary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Expandable content */
+        .bloco-card-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease;
+        }
+
+        .bloco-card.active .bloco-card-content {
+            grid-template-rows: 1fr;
+        }
+
+        .bloco-card-content-inner {
+            overflow: hidden;
+        }
+
+        .bloco-card-topics {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .bloco-topics-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .topic-chip {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            line-height: 1.3;
+        }
+
+        .topic-chip:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .topic-chip.highlight {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: var(--rose-300);
+            color: var(--rose-600);
+        }
+
+        [data-theme="dark"] .topic-chip.highlight {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--rose-300);
+        }
+
+        /* Responsive for ementa */
+        @media (max-width: 768px) {
+            .category-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════
+           WEEK CARDS
+        ═══════════════════════════════════════════════ */
+        .schedule-section {
+            margin-bottom: 60px;
+        }
+
+        .week-card {
+            background: var(--gradient-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .week-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .week-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .week-header:hover {
+            background: rgba(244, 63, 94, 0.04);
+        }
+
+        [data-theme="dark"] .week-header:hover {
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .week-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .week-number {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-hero);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+        }
+
+        .week-info h3 {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .week-info span {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .week-header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .week-progress-mini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .week-progress-mini span {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--rose-500);
+        }
+
+        .mini-bar {
+            width: 60px;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            background: var(--gradient-hero);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .week-chevron {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+            transition: transform 0.35s ease;
+        }
+
+        .week-card.open .week-chevron {
+            transform: rotate(180deg);
+        }
+
+        .week-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .week-card.open .week-body {
+            grid-template-rows: 1fr;
+        }
+
+        .week-body-inner {
+            overflow: hidden;
+        }
+
+        .week-body-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 0 20px 20px;
+        }
+
+        .day-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .day-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .day-title .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rose-400);
+        }
+
+        /* ═══════════════════════════════════════════════
+           TASK CARDS (with expandable topics)
+        ═══════════════════════════════════════════════ */
+        .task-card {
+            border-radius: 14px;
+            background: var(--bg-tertiary);
+            border: 1px solid transparent;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .task-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .task-card.all-done {
+            opacity: 0.6;
+        }
+
+        .task-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .task-card-header:hover {
+            background: rgba(244, 63, 94, 0.03);
+        }
+
+        [data-theme="dark"] .task-card-header:hover {
+            background: rgba(244, 63, 94, 0.06);
+        }
+
+        .task-card-header .task-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-card-progress {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .task-card-progress span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+        }
+
+        .task-card-progress .micro-ring {
+            width: 26px;
+            height: 26px;
+        }
+
+        .task-card-progress .micro-ring-bg {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 3;
+        }
+
+        .task-card-progress .micro-ring-fill {
+            fill: none;
+            stroke: var(--rose-400);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 56.5;
+            stroke-dashoffset: 56.5;
+            transition: stroke-dashoffset 0.5s ease;
+            transform: rotate(-90deg);
+            transform-origin: center;
+        }
+
+        .task-card-chevron {
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .task-card.open .task-card-chevron {
+            transform: rotate(180deg);
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge.estudo { background: linear-gradient(135deg, var(--sky-500), var(--sky-400)); }
+        .badge.r1 { background: linear-gradient(135deg, var(--amber-500), var(--amber-400)); }
+        .badge.r2 { background: linear-gradient(135deg, var(--violet-500), var(--violet-400)); }
+        .badge.r3 { background: linear-gradient(135deg, var(--rose-600), var(--rose-400)); }
+
+        .task-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: all 0.25s ease;
+        }
+
+        .task-card.all-done .task-name {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        /* Topics list inside task card */
+        .task-topics-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease;
+        }
+
+        .task-card.open .task-topics-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .task-topics-inner {
+            overflow: hidden;
+        }
+
+        .task-topics-list {
+            padding: 0 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 10px;
+            margin-top: 2px;
+        }
+
+        .topic-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-secondary);
+            border: 1px solid transparent;
+        }
+
+        .topic-check:hover {
+            border-color: var(--border-color);
+            background: var(--bg-glass-hover);
+        }
+
+        .topic-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--rose-200);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            background: transparent;
+        }
+
+        .topic-checkbox svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .topic-check.done .topic-checkbox {
+            background: var(--gradient-hero);
+            border-color: transparent;
+            box-shadow: 0 2px 6px rgba(244, 63, 94, 0.25);
+        }
+
+        .topic-check.done .topic-checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .topic-check-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .topic-check.done .topic-check-label {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        .day-free {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════════
+           LEGEND
+        ═══════════════════════════════════════════════ */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 4px;
+        }
+
+        .legend-dot.estudo { background: var(--sky-500); }
+        .legend-dot.r1 { background: var(--amber-500); }
+        .legend-dot.r2 { background: var(--violet-500); }
+        .legend-dot.r3 { background: var(--rose-500); }
+
+        /* ═══════════════════════════════════════════════
+           MODAL
+        ═══════════════════════════════════════════════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: modalIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-hero);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        /* ═══════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════ */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-tertiary);
+            font-size: 0.82rem;
+        }
+
+        .footer span {
+            color: var(--rose-400);
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .hero { padding: 30px 16px 24px; }
+            .hero h1 { font-size: 2rem; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stat-card { padding: 14px 10px; }
+            .stat-value { font-size: 1.4rem; }
+            .stat-label { font-size: 0.7rem; }
+            .progress-section { flex-direction: column; text-align: center; padding: 20px; }
+            .progress-ring-container { width: 90px; height: 90px; }
+            .progress-ring { width: 90px; height: 90px; }
+            .week-body-content { grid-template-columns: 1fr; gap: 16px; }
+            .section-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .week-header { padding: 14px 16px; }
+            .week-number { width: 36px; height: 36px; font-size: 0.85rem; }
+            .mini-bar { width: 45px; }
+            .container { padding: 0 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 10px 16px; }
+            .topbar-brand { font-size: 0.95rem; }
+            .hero h1 { font-size: 1.7rem; letter-spacing: -1px; }
+            .hero p { font-size: 0.9rem; }
+            .stat-value { font-size: 1.2rem; }
+            .stat-label { font-size: 0.65rem; }
+            .legend { gap: 8px; padding: 12px; }
+            .task-item { padding: 10px 12px; }
+            .task-name { font-size: 0.85rem; }
+        }
+
+        /* ═══════════════════════════════════════════════
+           ANIMATION DELAY UTILITY
+        ═══════════════════════════════════════════════ */
+        .anim-delay-1 { animation-delay: 0.1s; }
+        .anim-delay-2 { animation-delay: 0.15s; }
+        .anim-delay-3 { animation-delay: 0.2s; }
+        .anim-delay-4 { animation-delay: 0.25s; }
+        .anim-delay-5 { animation-delay: 0.3s; }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--rose-200); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--rose-300); }
+        [data-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(244, 63, 94, 0.3); }
+        [data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: rgba(244, 63, 94, 0.5); }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Gradient Definition -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#f43f5e" />
+                <stop offset="50%" style="stop-color:#fb7185" />
+                <stop offset="100%" style="stop-color:#a78bfa" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- TOP BAR -->
+    <nav class="topbar" id="topbar">
+        <div class="topbar-brand">
+            <div class="icon">📚</div>
+            <span>Controle de Estudos</span>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn-icon" id="btn-theme" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌙</button>
+            <button class="btn-icon" id="btn-reset" onclick="showResetModal()" title="Resetar progresso" aria-label="Resetar progresso">🔄</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-badge">✨ Revisão Espaçada Ativa</div>
+        <h1>Controle de Estudos</h1>
+        <p>10 semanas para dominar todo o conteúdo com revisão inteligente</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- Stats Row -->
+        <div class="stats-row" id="stats-row">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-completed">0</div>
+                <div class="stat-label">Concluídas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-remaining">0</div>
+                <div class="stat-label">Restantes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-streak">0</div>
+                <div class="stat-label">Sequência</div>
+            </div>
+        </div>
+
+        <!-- Progress Ring -->
+        <div class="progress-section">
+            <div class="progress-ring-container">
+                <svg class="progress-ring" viewBox="0 0 100 100">
+                    <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring-fill" id="progress-ring-fill" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="progress-ring-text" id="progress-ring-text">0%</div>
+            </div>
+            <div class="progress-details">
+                <h3>Progresso Geral</h3>
+                <p id="progress-desc">Comece marcando as tarefas concluídas!</p>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <button class="btn-reset-progress" onclick="showResetModal()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    Resetar tudo
+                </button>
+            </div>
+        </div>
+
+        <!-- EMENTA -->
+        <section class="ementa-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="emoji">📋</span> Ementa dos Blocos</h2>
+            </div>
+            <div class="ementa-search">
+                <span class="ementa-search-icon">🔍</span>
+                <input type="text" id="ementa-search" placeholder="Buscar blocos ou tópicos..." autocomplete="off">
+                <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+            </div>
+            <div id="blocos-container"></div>
+            <div class="ementa-no-results" id="ementa-no-results">🔎 Nenhum resultado encontrado</div>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section class="schedule-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="emoji">📅</span> Plano Semanal</h2>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot estudo"></div>Estudo Novo</div>
+                <div class="legend-item"><div class="legend-dot r1"></div>Revisão 1</div>
+                <div class="legend-item"><div class="legend-dot r2"></div>Revisão 2</div>
+                <div class="legend-item"><div class="legend-dot r3"></div>Revisão 3</div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-bar" id="filter-bar">
+                <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">Todas</button>
+                <button class="filter-tab" data-filter="pending" onclick="setFilter('pending')">Pendentes</button>
+                <button class="filter-tab" data-filter="completed" onclick="setFilter('completed')">Concluídas</button>
+            </div>
+
+            <div id="schedule-container"></div>
+        </section>
+    </main>
+
+    <!-- Reset Modal -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal">
+            <h3>🗑️ Resetar Progresso</h3>
+            <p>Tem certeza? Todas as suas tarefas serão desmarcadas. Essa ação não pode ser desfeita.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="hideResetModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="resetProgress()">Resetar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        Feito com <span>♥</span> para seus estudos
+    </footer>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        //  DATA
+        // ═══════════════════════════════════════════════
+        const blocosDados = [
+            { id: 1, title: "Cariologia", part: "Parte 1", category: "cariologia", topics: ["Definição contemporânea", "Etiologia e tríade de Keyes", "Biofilme e disbiose", "Dinâmica bioquímica"] },
+            { id: 2, title: "Cariologia", part: "Parte 2", category: "cariologia", topics: ["Diagnóstico visual-tátil", "Atividade da lesão", "ICDAS", "Avaliação de risco (Cariograma, CAMBRA)", "Controle não invasivo"] },
+            { id: 3, title: "LNC", part: "Parte 1", category: "lnc", topics: ["Erosão e biocorrosão", "Abrasão e fricção", "Abfração e forças tensionais", "Atrição"] },
+            { id: 4, title: "LNC", part: "Parte 2", category: "lnc", topics: ["Etiologia intrínseca/extrínseca", "Associação multifatorial", "Hipersensibilidade", "Intervenção"] },
+            { id: 5, title: "Adesão", part: "Parte 1", category: "adesao", topics: ["Histomorfologia esmalte/dentina", "Condicionamento ácido total", "Smear layer/plugs", "Camada híbrida e tags"] },
+            { id: 6, title: "Adesão", part: "Parte 2", category: "adesao", topics: ["Estratégias 3 e 2 passos", "Autocondicionantes", "10-MDP", "Degradação e estabilidade"] },
+            { id: 7, title: "Anteriores", part: "Parte 1", category: "anteriores", topics: ["Classes III, IV e V", "Cor (Matiz, Croma, Valor)", "Propriedades ópticas", "Estratificação", "Mapeamento"] },
+            { id: 8, title: "Anteriores", part: "Parte 2", category: "anteriores", topics: ["Fragmento autógeno", "Facetas e diastemas", "Laminados e preparos", "Acabamento e polimento"] },
+            { id: 9, title: "Posteriores", part: "Parte 1", category: "posteriores", topics: ["Classes I e II", "Contração e Fator C", "Bulk Fill", "Escultura e pontos de contato"] },
+            { id: 10, title: "Posteriores", part: "Parte 2", category: "posteriores", topics: ["Indiretas (Inlay, Onlay, Overlay)", "Endocrown", "Cerâmicas vs Resinas", "Cimentação adesiva/dual"] },
+            { id: 11, title: "Cor", part: "Parte 1", category: "cor", topics: ["Diagnóstico diferencial", "Fatores causais (Fluorose, Trauma, etc)", "Mecanismo químico do clareamento"] },
+            { id: 12, title: "Cor", part: "Parte 2", category: "cor", topics: ["Clareamento caseiro/consultório", "Dentes desvitalizados", "Microabrasão", "Mascaramento"] },
+            { id: 13, title: "Polpa", part: "Parte 1", category: "polpa", topics: ["Histofisiologia", "Dentina terciária", "Diagnóstico pulpar", "Capeamento pulpar"] },
+            { id: 14, title: "Polpa", part: "Parte 2", category: "polpa", topics: ["Hidróxido de Cálcio e MTA", "CIV", "Biocompatibilidade", "Selamento dentinário"] }
+        ];
+
+        const categories = [
+            { id: 'cariologia', name: 'Cariologia', subtitle: 'Doença cárie e prevenção', icon: '🦷', blocks: [1, 2] },
+            { id: 'lnc', name: 'Lesões Não Cariosas', subtitle: 'Desgaste e lesões cervicais', icon: '⚡', blocks: [3, 4] },
+            { id: 'adesao', name: 'Adesão', subtitle: 'Sistemas adesivos e substrato', icon: '🔗', blocks: [5, 6] },
+            { id: 'anteriores', name: 'Dentes Anteriores', subtitle: 'Estética e restaurações diretas', icon: '✨', blocks: [7, 8] },
+            { id: 'posteriores', name: 'Dentes Posteriores', subtitle: 'Restaurações diretas e indiretas', icon: '🏗️', blocks: [9, 10] },
+            { id: 'cor', name: 'Cor e Clareamento', subtitle: 'Alterações cromáticas e tratamento', icon: '🎨', blocks: [11, 12] },
+            { id: 'polpa', name: 'Proteção Pulpar', subtitle: 'Complexo dentino-pulpar', icon: '🩺', blocks: [13, 14] }
+        ];
+
+        const cronograma = [
+            { sem: 1, t: [{type:'estudo',b:1}], s: [{type:'estudo',b:2},{type:'r1',b:1}] },
+            { sem: 2, t: [{type:'estudo',b:3},{type:'r1',b:2},{type:'r2',b:1}], s: [{type:'estudo',b:4},{type:'r1',b:3},{type:'r2',b:2}] },
+            { sem: 3, t: [{type:'estudo',b:5},{type:'r1',b:4},{type:'r2',b:3}], s: [{type:'estudo',b:6},{type:'r1',b:5},{type:'r2',b:4}] },
+            { sem: 4, t: [{type:'estudo',b:7},{type:'r1',b:6},{type:'r2',b:5},{type:'r3',b:1}], s: [{type:'estudo',b:8},{type:'r1',b:7},{type:'r2',b:6},{type:'r3',b:2}] },
+            { sem: 5, t: [{type:'estudo',b:9},{type:'r1',b:8},{type:'r2',b:7},{type:'r3',b:3}], s: [{type:'estudo',b:10},{type:'r1',b:9},{type:'r2',b:8},{type:'r3',b:4}] },
+            { sem: 6, t: [{type:'estudo',b:11},{type:'r1',b:10},{type:'r2',b:9},{type:'r3',b:5}], s: [{type:'estudo',b:12},{type:'r1',b:11},{type:'r2',b:10},{type:'r3',b:6}] },
+            { sem: 7, t: [{type:'estudo',b:13},{type:'r1',b:12},{type:'r2',b:11},{type:'r3',b:7}], s: [{type:'estudo',b:14},{type:'r1',b:13},{type:'r2',b:12},{type:'r3',b:8}] },
+            { sem: 8, t: [{type:'r1',b:14},{type:'r2',b:13},{type:'r3',b:9}], s: [{type:'r2',b:14},{type:'r3',b:10}] },
+            { sem: 9, t: [{type:'r3',b:11}], s: [{type:'r3',b:12}] },
+            { sem: 10, t: [{type:'r3',b:13}], s: [{type:'r3',b:14}] }
+        ];
+
+        const tagsLabels = { estudo: 'Estudo Novo', r1: 'Revisão 1', r2: 'Revisão 2', r3: 'Revisão 3' };
+        const reviewStages = ['estudo', 'r1', 'r2', 'r3'];
+        const reviewLabels = ['Estudo', 'R1', 'R2', 'R3'];
+
+        let currentFilter = 'all';
+
+        // ═══════════════════════════════════════════════
+        //  HELPER: Get review status of a block
+        // ═══════════════════════════════════════════════
+        function getBlockReviewStatus(blocoId) {
+            const b = blocosDados.find(x => x.id === blocoId);
+            const statuses = [];
+            for (const stage of reviewStages) {
+                let found = false;
+                for (const sem of cronograma) {
+                    for (const t of [...sem.t, ...sem.s]) {
+                        if (t.b === blocoId && t.type === stage) {
+                            const dayPrefix = sem.t.includes(t) ? `S${sem.sem}_T` : `S${sem.sem}_S`;
+                            const taskId = getTaskId(dayPrefix, t.type, t.b);
+                            // Check if ALL topics are done for this stage
+                            let allDone = true;
+                            for (let i = 0; i < b.topics.length; i++) {
+                                if (localStorage.getItem(getTopicId(taskId, i)) !== 'true') {
+                                    allDone = false;
+                                    break;
+                                }
+                            }
+                            statuses.push(allDone ? 'done' : 'pending');
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) break;
+                }
+                if (!found) statuses.push('pending');
+            }
+            return statuses;
+        }
+
+        // ═══════════════════════════════════════════════
+        //  THEME
+        // ═══════════════════════════════════════════════
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('btn-theme').textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('btn-theme').textContent = '☀️';
+            }
+        })();
+
+        // ═══════════════════════════════════════════════
+        //  RENDER BLOCOS (grouped by category)
+        // ═══════════════════════════════════════════════
+        function buildBlocos(searchTerm = '') {
+            const container = document.getElementById('blocos-container');
+            container.innerHTML = '';
+            const query = searchTerm.toLowerCase().trim();
+            let anyVisible = false;
+
+            categories.forEach(cat => {
+                const catBlocks = blocosDados.filter(b => b.category === cat.id);
+                const filteredBlocks = query
+                    ? catBlocks.filter(b =>
+                        b.title.toLowerCase().includes(query) ||
+                        b.part.toLowerCase().includes(query) ||
+                        b.topics.some(t => t.toLowerCase().includes(query)) ||
+                        `bloco ${b.id}`.includes(query)
+                    )
+                    : catBlocks;
+
+                if (filteredBlocks.length === 0) return;
+                anyVisible = true;
+
+                const groupDiv = document.createElement('div');
+                groupDiv.className = `category-group cat-${cat.id}`;
+
+                let cardsHTML = '';
+                filteredBlocks.forEach(b => {
+                    const statuses = getBlockReviewStatus(b.id);
+                    const pipsHTML = statuses.map((s, i) =>
+                        `<div class="review-pip ${s === 'done' ? 'done' : ''}" title="${reviewLabels[i]}: ${s === 'done' ? 'Concluído' : 'Pendente'}"></div>`
+                    ).join('');
+
+                    const topicsHTML = b.topics.map(t => {
+                        const highlighted = query && t.toLowerCase().includes(query) ? ' highlight' : '';
+                        return `<span class="topic-chip${highlighted}">${t}</span>`;
+                    }).join('');
+
+                    cardsHTML += `
+                        <div class="bloco-card" data-bloco-id="${b.id}">
+                            <div class="bloco-card-top">
+                                <div class="bloco-card-header">
+                                    <div class="bloco-number">${b.id}</div>
+                                    <span class="bloco-card-title">${b.title}</span>
+                                </div>
+                                <span class="bloco-part-badge">${b.part}</span>
+                                <span class="bloco-chevron">▼</span>
+                            </div>
+                            <div class="bloco-reviews">
+                                ${pipsHTML}
+                            </div>
+                            <div class="bloco-review-labels">
+                                ${reviewLabels.map(l => `<span>${l}</span>`).join('')}
+                            </div>
+                            <div class="bloco-card-content">
+                                <div class="bloco-card-content-inner">
+                                    <div class="bloco-card-topics">
+                                        <div class="bloco-topics-title">Tópicos</div>
+                                        <div class="topic-chips">${topicsHTML}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                groupDiv.innerHTML = `
+                    <div class="category-header">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-info">
+                            <div class="category-name">${cat.name}</div>
+                            <div class="category-subtitle">${cat.subtitle}</div>
+                        </div>
+                        <span class="category-blocks-count">${filteredBlocks.length} bloco${filteredBlocks.length > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="category-cards">${cardsHTML}</div>`;
+
+                // Click handlers for block cards
+                container.appendChild(groupDiv);
+                groupDiv.querySelectorAll('.bloco-card').forEach(card => {
+                    card.addEventListener('click', () => card.classList.toggle('active'));
+                });
+            });
+
+            document.getElementById('ementa-no-results').classList.toggle('visible', !anyVisible);
+        }
+
+        buildBlocos();
+
+        // Search
+        const searchInput = document.getElementById('ementa-search');
+        const searchClear = document.getElementById('search-clear');
+
+        searchInput.addEventListener('input', () => {
+            const val = searchInput.value;
+            searchClear.classList.toggle('visible', val.length > 0);
+            buildBlocos(val);
+        });
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            buildBlocos();
+            searchInput.focus();
+        }
+
+        // ═══════════════════════════════════════════════
+        //  RENDER SCHEDULE
+        // ═══════════════════════════════════════════════
+        const scheduleContainer = document.getElementById('schedule-container');
+
+        function getTaskId(dayId, type, blocoId) {
+            return `${dayId}_${type}_${blocoId}`;
+        }
+
+        function getTopicId(taskId, topicIndex) {
+            return `${taskId}_t${topicIndex}`;
+        }
+
+        function getTaskTopicStatus(taskId, topicsCount) {
+            let done = 0;
+            for (let i = 0; i < topicsCount; i++) {
+                if (localStorage.getItem(getTopicId(taskId, i)) === 'true') done++;
+            }
+            return { done, total: topicsCount };
+        }
+
+        function renderTasks(tasks, dayId) {
+            if (tasks.length === 0) return '<div class="day-free">🎉 Dia livre!</div>';
+            return tasks.map(t => {
+                const b = blocosDados.find(x => x.id === t.b);
+                const taskId = getTaskId(dayId, t.type, t.b);
+                const { done, total } = getTaskTopicStatus(taskId, b.topics.length);
+                const allDone = done === total;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                const circumference = 2 * Math.PI * 9; // ~56.5
+                const offset = circumference - (pct / 100) * circumference;
+
+                const topicsHTML = b.topics.map((topic, i) => {
+                    const tid = getTopicId(taskId, i);
+                    const checked = localStorage.getItem(tid) === 'true';
+                    return `
+                        <div class="topic-check ${checked ? 'done' : ''}" data-topic-id="${tid}">
+                            <div class="topic-checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <span class="topic-check-label">${topic}</span>
+                        </div>`;
+                }).join('');
+
+                return `
+                    <div class="task-card ${allDone ? 'all-done' : ''}" id="card_${taskId}" data-task-id="${taskId}" data-all-done="${allDone}">
+                        <div class="task-card-header">
+                            <div class="task-info">
+                                <span class="badge ${t.type}">${tagsLabels[t.type]}</span>
+                                <span class="task-name">Bloco ${b.id} — ${b.title} ${b.part}</span>
+                            </div>
+                            <div class="task-card-progress">
+                                <span>${done}/${total}</span>
+                                <svg class="micro-ring" viewBox="0 0 24 24">
+                                    <circle class="micro-ring-bg" cx="12" cy="12" r="9"/>
+                                    <circle class="micro-ring-fill" cx="12" cy="12" r="9" style="stroke-dashoffset:${offset}"/>
+                                </svg>
+                            </div>
+                            <span class="task-card-chevron">▼</span>
+                        </div>
+                        <div class="task-topics-wrapper">
+                            <div class="task-topics-inner">
+                                <div class="task-topics-list">
+                                    ${topicsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function getWeekTaskCount(sem) {
+            const allTasks = [...sem.t, ...sem.s];
+            let total = 0;
+            let checked = 0;
+            allTasks.forEach(t => {
+                const b = blocosDados.find(x => x.id === t.b);
+                const dayPrefix = sem.t.includes(t) ? `S${sem.sem}_T` : `S${sem.sem}_S`;
+                const taskId = getTaskId(dayPrefix, t.type, t.b);
+                const topicsCount = b.topics.length;
+                total += topicsCount;
+                for (let i = 0; i < topicsCount; i++) {
+                    if (localStorage.getItem(getTopicId(taskId, i)) === 'true') checked++;
+                }
+            });
+            return { total, checked };
+        }
+
+        function refreshTaskCard(taskCard, semNum) {
+            const taskId = taskCard.getAttribute('data-task-id');
+            // Find bloco from taskId
+            const parts = taskId.split('_');
+            const blocoId = parseInt(parts[parts.length - 1]);
+            const b = blocosDados.find(x => x.id === blocoId);
+            const { done, total } = getTaskTopicStatus(taskId, b.topics.length);
+            const allDone = done === total;
+            const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+            const circumference = 2 * Math.PI * 9;
+            const offset = circumference - (pct / 100) * circumference;
+
+            taskCard.classList.toggle('all-done', allDone);
+            taskCard.setAttribute('data-all-done', allDone);
+            taskCard.querySelector('.task-card-progress span').textContent = `${done}/${total}`;
+            taskCard.querySelector('.micro-ring-fill').style.strokeDashoffset = offset;
+
+            updateProgress();
+            updateWeekProgress(semNum);
+            applyFilter();
+            buildBlocos(searchInput ? searchInput.value : '');
+        }
+
+        function buildSchedule() {
+            scheduleContainer.innerHTML = '';
+            cronograma.forEach((sem, i) => {
+                const { total, checked } = getWeekTaskCount(sem);
+                const weekPercent = total === 0 ? 0 : Math.round((checked / total) * 100);
+                const isFirst = i === 0;
+
+                const semDiv = document.createElement('div');
+                semDiv.className = `week-card${isFirst ? ' open' : ''}`;
+                semDiv.id = `week-${sem.sem}`;
+                semDiv.style.animationDelay = `${i * 0.05}s`;
+
+                semDiv.innerHTML = `
+                    <div class="week-header" role="button" aria-expanded="${isFirst}" tabindex="0">
+                        <div class="week-header-left">
+                            <div class="week-number">${sem.sem}</div>
+                            <div class="week-info">
+                                <h3>Semana ${sem.sem}</h3>
+                                <span>${checked}/${total} tópicos</span>
+                            </div>
+                        </div>
+                        <div class="week-header-right">
+                            <div class="week-progress-mini">
+                                <div class="mini-bar">
+                                    <div class="mini-bar-fill" style="width:${weekPercent}%"></div>
+                                </div>
+                                <span>${weekPercent}%</span>
+                            </div>
+                            <span class="week-chevron">▼</span>
+                        </div>
+                    </div>
+                    <div class="week-body">
+                        <div class="week-body-inner">
+                            <div class="week-body-content">
+                                <div class="day-column">
+                                    <div class="day-title"><div class="dot"></div>Terça-feira</div>
+                                    <div class="task-list">${renderTasks(sem.t, `S${sem.sem}_T`)}</div>
+                                </div>
+                                <div class="day-column">
+                                    <div class="day-title"><div class="dot"></div>Sexta-feira</div>
+                                    <div class="task-list">${renderTasks(sem.s, `S${sem.sem}_S`)}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+
+                // Week toggle
+                const header = semDiv.querySelector('.week-header');
+                header.addEventListener('click', () => {
+                    semDiv.classList.toggle('open');
+                    header.setAttribute('aria-expanded', semDiv.classList.contains('open'));
+                });
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        header.click();
+                    }
+                });
+
+                // Task card header toggle (expand/collapse topics)
+                semDiv.querySelectorAll('.task-card-header').forEach(cardHeader => {
+                    cardHeader.addEventListener('click', () => {
+                        cardHeader.closest('.task-card').classList.toggle('open');
+                    });
+                });
+
+                // Topic checkbox toggle
+                semDiv.querySelectorAll('.topic-check').forEach(topicEl => {
+                    topicEl.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const tid = topicEl.getAttribute('data-topic-id');
+                        const isDone = topicEl.classList.contains('done');
+                        const newState = !isDone;
+                        localStorage.setItem(tid, newState);
+                        topicEl.classList.toggle('done', newState);
+                        const taskCard = topicEl.closest('.task-card');
+                        refreshTaskCard(taskCard, sem.sem);
+                    });
+                });
+
+                scheduleContainer.appendChild(semDiv);
+            });
+        }
+
+        buildSchedule();
+
+        // ═══════════════════════════════════════════════
+        //  PROGRESS
+        // ═══════════════════════════════════════════════
+        function updateProgress() {
+            let total = 0;
+            let checked = 0;
+            cronograma.forEach(sem => {
+                const wk = getWeekTaskCount(sem);
+                total += wk.total;
+                checked += wk.checked;
+            });
+            const remaining = total - checked;
+            const percent = total === 0 ? 0 : Math.round((checked / total) * 100);
+
+            // Ring
+            const ring = document.getElementById('progress-ring-fill');
+            const circumference = 2 * Math.PI * 42;
+            ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+
+            // Text
+            document.getElementById('progress-ring-text').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Description
+            const desc = document.getElementById('progress-desc');
+            if (percent === 0) desc.textContent = 'Comece marcando as tarefas concluídas!';
+            else if (percent < 25) desc.textContent = 'Ótimo começo! Continue assim 💪';
+            else if (percent < 50) desc.textContent = 'Muito bem! Quase na metade 🔥';
+            else if (percent < 75) desc.textContent = 'Mais da metade! Incrível 🚀';
+            else if (percent < 100) desc.textContent = 'Reta final! Você é demais ⭐';
+            else desc.textContent = 'Parabéns! Você completou tudo! 🎉🏆';
+
+            // Stats
+            document.getElementById('stat-completed').textContent = checked;
+            document.getElementById('stat-remaining').textContent = remaining;
+
+            // Streak: count consecutive completed weeks
+            let streak = 0;
+            for (const sem of cronograma) {
+                const { total: wt, checked: wc } = getWeekTaskCount(sem);
+                if (wt > 0 && wc === wt) streak++;
+                else break;
+            }
+            document.getElementById('stat-streak').textContent = streak;
+        }
+
+        function updateWeekProgress(semNum) {
+            const sem = cronograma.find(s => s.sem === semNum);
+            if (!sem) return;
+            const { total, checked } = getWeekTaskCount(sem);
+            const weekPercent = total === 0 ? 0 : Math.round((checked / total) * 100);
+            const weekCard = document.getElementById(`week-${semNum}`);
+            if (!weekCard) return;
+            weekCard.querySelector('.mini-bar-fill').style.width = `${weekPercent}%`;
+            weekCard.querySelector('.week-progress-mini span').textContent = `${weekPercent}%`;
+            weekCard.querySelector('.week-info span').textContent = `${checked}/${total} tópicos`;
+        }
+
+        updateProgress();
+
+        // ═══════════════════════════════════════════════
+        //  FILTER
+        // ═══════════════════════════════════════════════
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.filter === filter);
+            });
+            applyFilter();
+        }
+
+        function applyFilter() {
+            document.querySelectorAll('.task-card').forEach(card => {
+                const isDone = card.getAttribute('data-all-done') === 'true';
+                if (currentFilter === 'all') card.style.display = '';
+                else if (currentFilter === 'pending') card.style.display = isDone ? 'none' : '';
+                else if (currentFilter === 'completed') card.style.display = isDone ? '' : 'none';
+            });
+        }
+
+        // ═══════════════════════════════════════════════
+        //  RESET
+        // ═══════════════════════════════════════════════
+        function showResetModal() {
+            document.getElementById('reset-modal').classList.add('show');
+        }
+
+        function hideResetModal() {
+            document.getElementById('reset-modal').classList.remove('show');
+        }
+
+        function resetProgress() {
+            // Clear all topic-level localStorage
+            cronograma.forEach(sem => {
+                [...sem.t, ...sem.s].forEach(t => {
+                    const b = blocosDados.find(x => x.id === t.b);
+                    const dayPrefix = sem.t.includes(t) ? `S${sem.sem}_T` : `S${sem.sem}_S`;
+                    const taskId = getTaskId(dayPrefix, t.type, t.b);
+                    // Remove old format
+                    localStorage.removeItem(taskId);
+                    // Remove topic-level
+                    for (let i = 0; i < b.topics.length; i++) {
+                        localStorage.removeItem(getTopicId(taskId, i));
+                    }
+                });
+            });
+            hideResetModal();
+            buildSchedule();
+            updateProgress();
+            applyFilter();
+            buildBlocos(searchInput ? searchInput.value : '');
+        }
+
+        // Close modal on outside click
+        document.getElementById('reset-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) hideResetModal();
+        });
+    </script>
+</body>
+</html>
